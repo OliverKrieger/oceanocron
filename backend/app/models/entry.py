@@ -1,0 +1,48 @@
+from enum import StrEnum
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import JSON, CheckConstraint, String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from . import Base
+
+
+class EntryType(StrEnum):
+    NOTE = "note"
+    CHARACTER = "character"
+    LORE = "lore"
+    EVENT = "event"
+    GROUP = "group"
+    LOCATION = "location"
+    BELIEF = "belief"
+
+
+class EntryVisibility(StrEnum):
+    ALL = "all"
+    OWNER_ONLY = "ownerOnly"
+
+
+class Entry(Base):
+    __tablename__ = "entries"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    type: Mapped[str] = mapped_column(
+        String, default=EntryType.NOTE.value, server_default=EntryType.NOTE.value
+    )
+    title: Mapped[str]
+    content: Mapped[str | None]
+    entry_metadata: Mapped[dict[str, Any]] = mapped_column("metadata", JSON)
+    visibility: Mapped[str] = mapped_column(String)
+
+    __table_args__ = (
+        CheckConstraint(
+            type.in_([entry_type.value for entry_type in EntryType]),
+            name="ck_entries_type",
+        ),
+        CheckConstraint(
+            visibility.in_([value.value for value in EntryVisibility]),
+            name="ck_entries_visibility",
+        ),
+        {"schema": "oceanocron_core"},
+    )

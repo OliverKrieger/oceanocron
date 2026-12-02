@@ -1,0 +1,14 @@
+services:
+  oceanocron_database:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: oceanocron_user
+      POSTGRES_PASSWORD: oceanocron_pw
+      POSTGRES_DB: oceanocron_db
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - oceanocron_database_data:/var/lib/postgresql/data
+
+volumes:
+  oceanocron_database_data:

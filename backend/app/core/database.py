@@ -1,10 +1,10 @@
 from collections.abc import AsyncIterator
 from typing import Annotated, Final
 
-from core.settings import settings
 from fastapi import Depends
-from schemas.core.database import DatabaseSettings
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.schemas.core.database import DatabaseSettings
 
 
 class DatabaseConfig:
@@ -20,10 +20,10 @@ class DatabaseConfig:
             yield session
 
     async def dispose(self) -> None:
-        """Release pooled connections during application shutdown."""
+        """Release pooled connections."""
         await self.engine.dispose()
 
 
-database: Final[DatabaseConfig] = DatabaseConfig(settings)
+database_config: Final[DatabaseConfig] = DatabaseConfig(DatabaseSettings())
 
-DatabaseSession = Annotated[AsyncSession, Depends(database.get_session)]
+DatabaseSession = Annotated[AsyncSession, Depends(database_config.get_session)]

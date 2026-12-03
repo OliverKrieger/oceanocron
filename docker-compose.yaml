@@ -10,5 +10,14 @@ services:
     volumes:
       - oceanocron_database_data:/var/lib/postgresql/data
 
+  oceanocron_database_init:
+    build:
+      context: .
+      dockerfile: database/Dockerfile
+    depends_on:
+      - oceanocron_database
+    environment:
+      CONNECTION_URL: postgresql+psycopg://oceanocron_user:oceanocron_pw@oceanocron_database:5432/oceanocron_db
+
 volumes:
   oceanocron_database_data:

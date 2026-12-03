@@ -1,6 +1,6 @@
 from typing import Literal
 
-from schemas.core.database import DatabaseSettings
+from app.schemas.core.database import DatabaseSettings
 
 
 class Settings(DatabaseSettings):

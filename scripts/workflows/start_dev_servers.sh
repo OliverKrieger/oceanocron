@@ -26,7 +26,7 @@ export CONNECTION_URL="${CONNECTION_URL:-postgresql+psycopg://oceanocron_user:oc
 (
     cd -- "$root_dir/backend"
     export DEBUG="${OCEANOCRON_DEBUG:-false}"
-    exec uv run --no-sync uvicorn main:app --app-dir app --reload --port 8000
+    exec uv run --no-sync uvicorn app.main:app --reload --port 8000
 ) &
 backend_pid=$!
 

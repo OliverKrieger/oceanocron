@@ -5,7 +5,7 @@ from uuid import UUID
 from sqlalchemy import JSON, CheckConstraint, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from . import Base
+from app.models.core import Base
 
 
 class EntryType(StrEnum):

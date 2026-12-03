@@ -1,9 +1,11 @@
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from core.database import database
-from core.settings import settings
 from fastapi import FastAPI
+
+from app.core.database import database_config
+from app.core.settings import settings
+from app.models import discover_models
 
 
 @asynccontextmanager
@@ -11,8 +13,10 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     try:
         yield
     finally:
-        await database.dispose()
+        await database_config.dispose()
 
+
+discover_models()
 
 app = FastAPI(
     title=settings.app_name,
@@ -20,6 +24,7 @@ app = FastAPI(
     debug=settings.debug,
     lifespan=lifespan,
 )
+
 
 @app.get("/api/health")
 async def health():

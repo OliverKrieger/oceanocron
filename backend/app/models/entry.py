@@ -2,10 +2,11 @@ from enum import StrEnum
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import JSON, CheckConstraint, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import JSON, CheckConstraint, ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.core import Base
+from app.models.project import Project
 
 
 class EntryType(StrEnum):
@@ -27,6 +28,10 @@ class Entry(Base):
     __tablename__ = "entries"
 
     id: Mapped[UUID] = mapped_column(primary_key=True)
+    project_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey(Project.id, name="fk_entries_project_id")
+    )
+    project: Mapped[Project | None] = relationship()
     type: Mapped[str] = mapped_column(
         String, default=EntryType.NOTE.value, server_default=EntryType.NOTE.value
     )

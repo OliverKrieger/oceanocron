@@ -36,3 +36,6 @@ async def create_structure(connection: AsyncConnection) -> None:
     await create_functions(connection)
     await create_schemas(connection)
     await create_tables(connection)
+
+async def seed_data(connection: AsyncConnection) -> None:
+    pass  # Placeholder for future seed data implementation

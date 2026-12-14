@@ -1,0 +1,111 @@
+@theme static {
+  /* Brand */
+  --color-primary: #176f98;
+  --color-secondary: #465d86;
+  --color-accent: #176f98;
+
+  /* Surfaces */
+  --color-background: #f5f7f9;
+  --color-card: #e9eff4;
+  --color-popover: #e9eff4;
+  --color-muted: #dce9f2;
+  --color-overlay: rgb(0 0 0 / 60%);
+
+  /* Content */
+  --color-foreground: #172c3c;
+  --color-muted-foreground: #536d80;
+  --color-disabled-foreground: #657b81;
+
+  /* Feedback */
+  --color-success: #17633f;
+  --color-error: #a32d36;
+  --color-warning: #80520d;
+  --color-info: #235b92;
+  --color-destructive: #96242e;
+
+  /* Structure */
+  --color-border: #c9d5df;
+  --color-border-muted: #d1e0e3;
+  --color-border-strong: #5d7980;
+  --color-input: #728c93;
+  --color-ring: #176f98;
+
+  /* Navigation */
+  --color-link: #176f98;
+  --color-link-hover: #034151;
+
+  /* Categorical */
+  --color-category-1: #176c79;
+  --color-category-2: #6951a0;
+  --color-category-3: #93521d;
+  --color-category-4: #3e6d35;
+  --color-category-5: #a03961;
+  --color-category-6: #365d9a;
+
+  /* Visualisation */
+  --color-chart-1: #176c79;
+  --color-chart-2: #6951a0;
+  --color-chart-3: #93521d;
+  --color-chart-4: #3e6d35;
+  --color-chart-5: #a03961;
+  --color-chart-6: #365d9a;
+
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  --text-ui: 15px;
+  --text-ui--line-height: 1.65;
+  --text-page-title: 44px;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -1.5px;
+  --text-card-title: 23px;
+
+  --spacing-gutter: 1.5rem;
+  --radius-panel: 5px;
+}
+
+@layer theme {
+  :root[data-theme="dark"] {
+    --color-primary: #9bd8ed;
+    --color-secondary: #acbfe8;
+    --color-accent: #9bd8ed;
+
+    --color-background: #0b131a;
+    --color-card: #101c25;
+    --color-popover: #101c25;
+    --color-muted: #192e3b;
+
+    --color-foreground: #dce5eb;
+    --color-muted-foreground: #8fa4b3;
+    --color-disabled-foreground: #809ba1;
+
+    --color-success: #81d8aa;
+    --color-error: #ffabb1;
+    --color-warning: #f3c36f;
+    --color-info: #9bcaff;
+    --color-destructive: #ff959e;
+
+    --color-border: #293b47;
+    --color-border-muted: #304a51;
+    --color-border-strong: #8daab0;
+    --color-input: #819da3;
+    --color-ring: #9bd8ed;
+
+    --color-link: #9bd8ed;
+    --color-link-hover: #c2eff9;
+
+    --color-category-1: #70cfda;
+    --color-category-2: #c0a8f5;
+    --color-category-3: #f0b17e;
+    --color-category-4: #a7d38c;
+    --color-category-5: #efa2bd;
+    --color-category-6: #9cbef5;
+
+    --color-chart-1: #70cfda;
+    --color-chart-2: #c0a8f5;
+    --color-chart-3: #f0b17e;
+    --color-chart-4: #a7d38c;
+    --color-chart-5: #efa2bd;
+    --color-chart-6: #9cbef5;
+  }
+}

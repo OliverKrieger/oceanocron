@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FiArchive, FiEdit2, FiMoreHorizontal } from 'react-icons/fi'
 import type { Project } from '../../../hooks/queries/useProjectsQuery'
 import { useProjectSelection } from '../../../stores/projectSelection'
 import { ManageProjectDialog, type ProjectAction } from './partials/ManageProjectDialog'
@@ -14,6 +15,27 @@ export function ProjectLibrary({ projects }: ProjectLibraryProps) {
 
 	const [target, setTarget] = useState<ProjectAction | null>(null)
 	const dialog = useRef<HTMLDialogElement>(null)
+	const [openProjectId, setOpenProjectId] = useState<Project['id'] | null>(null)
+	const openActions = useRef<HTMLDivElement>(null)
+
+	useEffect(() => {
+		if (openProjectId === null) return
+
+		function closeOnOutsidePress(event: PointerEvent) {
+			if (event.target instanceof Node && !openActions.current?.contains(event.target)) {
+				setOpenProjectId(null)
+			}
+		}
+
+		document.addEventListener('pointerdown', closeOnOutsidePress)
+		return () => document.removeEventListener('pointerdown', closeOnOutsidePress)
+	}, [openProjectId])
+
+	function manageProject(target: ProjectAction) {
+		openActions.current?.querySelector('button')?.focus()
+		setOpenProjectId(null)
+		setTarget(target)
+	}
 
 	useLayoutEffect(() => {
 		if (target) dialog.current?.showModal()
@@ -22,36 +44,53 @@ export function ProjectLibrary({ projects }: ProjectLibraryProps) {
 	return (
 		<>
 			<ul aria-label="Projects" className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-[18px]">
-				{projects.map((project) => (
-					<li key={project.id} className="flex min-w-0 flex-col">
-						<button
-							type="button"
-							aria-pressed={project.id === selectedProjectId}
-							onClick={() => selectProject(project.id)}
-							className="project-card-control"
-						>
-							<ProjectCard name={project.name} theme={project.theme} />
-						</button>
-						<div className="mt-2 flex flex-wrap justify-end gap-x-3">
+				{projects.map((project) => {
+					const isOpen = project.id === openProjectId
+					return (
+						<li key={project.id} className="project-library-card relative min-w-0" data-project-theme={project.theme ?? undefined}>
 							<button
 								type="button"
-								aria-label={`Edit ${project.name}`}
-								onClick={() => setTarget({ action: 'rename', project })}
-								className="cursor-pointer px-1.5 py-1 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+								aria-pressed={project.id === selectedProjectId}
+								onClick={() => selectProject(project.id)}
+								className="project-card-control"
 							>
-								Edit
+								<ProjectCard name={project.name} theme={project.theme} />
 							</button>
-							<button
-								type="button"
-								aria-label={`Archive ${project.name}`}
-								onClick={() => setTarget({ action: 'archive', project })}
-								className="cursor-pointer px-1.5 py-1 text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+							<div
+								ref={isOpen ? openActions : undefined}
+								onBlur={(event) => {
+									if (isOpen && !event.currentTarget.contains(event.relatedTarget)) setOpenProjectId(null)
+								}}
+								onKeyDown={(event) => {
+									if (!isOpen || event.key !== 'Escape') return
+									event.stopPropagation()
+									event.currentTarget.querySelector('button')?.focus()
+									setOpenProjectId(null)
+								}}
 							>
-								Archive
-							</button>
-						</div>
-					</li>
-				))}
+								<button
+									type="button"
+									aria-label={`Actions for ${project.name}`}
+									aria-expanded={isOpen}
+									onClick={() => setOpenProjectId(isOpen ? null : project.id)}
+									className="project-actions-trigger"
+								>
+									<FiMoreHorizontal aria-hidden="true" />
+								</button>
+								{isOpen && (
+									<div className="project-actions-dropdown">
+										<button type="button" onClick={() => manageProject({ action: 'rename', project })}>
+											<FiEdit2 aria-hidden="true" /> Edit project
+										</button>
+										<button type="button" onClick={() => manageProject({ action: 'archive', project })}>
+											<FiArchive aria-hidden="true" /> Archive project
+										</button>
+									</div>
+								)}
+							</div>
+						</li>
+					)
+				})}
 			</ul>
 			<ManageProjectDialog dialog={dialog} target={target} onClose={() => setTarget(null)} />
 		</>

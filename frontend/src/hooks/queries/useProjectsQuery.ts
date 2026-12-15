@@ -1,8 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 
+export type ProjectTheme = 'sci-fi' | 'fantasy'
+
 export type Project = {
 	id: string
 	name: string
+	theme: ProjectTheme | null
 }
 
 type ProjectPage = {

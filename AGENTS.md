@@ -7,3 +7,6 @@
 - Keep business logic and Pydantic objects in the service. Convert inputs to SQLAlchemy objects before calling repositories and convert results to Pydantic before returning to routes.
 - Keep SQL queries, ORM changes, and session operations such as add, flush, commit, and rollback in repositories. Reuse `CrudService` and `BaseRepository` for ordinary CRUD. Add entity-specific methods only when the generic operations are insufficient.
 - Keep a multi-transaction workflow explicit when a use case requires it.
+- The development envrionment does not require migrations, because the database can easily be torn down and built back up via `docker compose down --volumes` and `docker compose up --build`. Migrations should only be included in a built release. Build release is yet to be built.
+- Use tab space 4, instead of 2 - this makes it easier to read for humans.
+- Prefer CheckConstraints over native enums for ORM as it makes it easier to add and drop enum values without having to drop the entire enum.

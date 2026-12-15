@@ -1,0 +1,243 @@
+@layer theme {
+	[data-project-theme="sci-fi"] {
+		--color-primary: #17647c;
+		--color-accent: #17647c;
+		--color-background: #f0f7fa;
+		--color-card: #e6f2f7;
+		--color-muted: #d7eaf2;
+		--color-foreground: #142e3d;
+		--color-muted-foreground: #496373;
+		--color-border: #96b4c3;
+		--color-ring: var(--color-accent);
+		--font-project-title: var(--font-mono);
+	}
+
+	[data-project-theme="fantasy"] {
+		--color-primary: #765425;
+		--color-accent: #765425;
+		--color-background: #faf6ec;
+		--color-card: #f3ead9;
+		--color-muted: #eadeca;
+		--color-foreground: #3d2d1c;
+		--color-muted-foreground: #69543c;
+		--color-border: #ae9877;
+		--color-ring: var(--color-accent);
+		--font-project-title: Georgia, serif;
+	}
+
+	:root[data-theme="dark"] [data-project-theme="sci-fi"] {
+		--color-primary: #9bd8ed;
+		--color-accent: #9bd8ed;
+		--color-background: #0c171f;
+		--color-card: #101d26;
+		--color-muted: #192e3b;
+		--color-foreground: #dce5eb;
+		--color-muted-foreground: #9bb3c2;
+		--color-border: #405663;
+	}
+
+	:root[data-theme="dark"] [data-project-theme="fantasy"] {
+		--color-primary: #cfac73;
+		--color-accent: #cfac73;
+		--color-background: #171511;
+		--color-card: #1f1c17;
+		--color-muted: #30271b;
+		--color-foreground: #e9dec9;
+		--color-muted-foreground: #c3ae8d;
+		--color-border: #706047;
+	}
+}
+
+@layer components {
+	.project-card-control {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: var(--radius-panel);
+		cursor: pointer;
+		text-align: start;
+	}
+
+	.project-card {
+		--card-rule: var(--color-border);
+
+		position: relative;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		gap: 0.75rem;
+		min-height: 12.75rem;
+		height: 100%;
+		overflow: hidden;
+		padding: 1.5rem 1.0625rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: inherit;
+		background-color: var(--color-card);
+		color: var(--color-foreground);
+	}
+
+	.project-card:not([data-project-theme]) {
+		--card-rule: var(--color-border-strong);
+		background-color: color-mix(in srgb, var(--color-background) 96%, var(--color-foreground));
+	}
+
+	.project-card-label,
+	.project-card-footer {
+		position: relative;
+		color: var(--color-muted-foreground);
+		font-size: 0.625rem;
+		line-height: 1.3;
+		text-transform: uppercase;
+	}
+
+	.project-card-label {
+		font-size: 0.5625rem;
+		letter-spacing: 0.28em;
+	}
+
+	.project-card-title {
+		position: relative;
+		align-self: center;
+		min-width: 0;
+		max-width: 11ch;
+		font-family: var(--font-project-title, var(--font-sans));
+		font-size: 1.75rem;
+		line-height: 1.15;
+		overflow-wrap: anywhere;
+	}
+
+	.project-card-title::after {
+		display: block;
+		width: 2rem;
+		margin-top: 0.7rem;
+		border-bottom: 1px solid var(--card-rule);
+		content: "";
+	}
+
+	.project-card-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		min-height: 1.75rem;
+		padding-top: 0.55rem;
+		border-top: 1px solid var(--color-border);
+		letter-spacing: 0.12em;
+	}
+
+	.project-card[data-project-theme="sci-fi"] {
+		--card-rule: var(--color-accent);
+
+		background-image: radial-gradient(
+			circle at top right,
+			transparent 0 31px,
+			var(--color-border) 32px,
+			transparent 33px 47px,
+			var(--color-border) 48px,
+			transparent 49px 63px,
+			var(--color-border) 64px,
+			transparent 65px 79px,
+			var(--color-border) 80px,
+			transparent 81px
+		);
+	}
+
+	[data-project-theme="sci-fi"] .project-card-title {
+		max-width: none;
+		font-size: 2rem;
+		letter-spacing: 0.15em;
+	}
+
+	button .project-card[data-project-theme="sci-fi"] .project-card-footer::after {
+		width: 0.45rem;
+		height: 0.45rem;
+		margin-inline-end: 0.25rem;
+		border-top: 1px solid var(--color-accent);
+		border-right: 1px solid var(--color-accent);
+		transform: rotate(45deg);
+		content: "";
+	}
+
+	.project-card[data-project-theme="fantasy"] {
+		--card-rule: var(--color-accent);
+
+		justify-items: center;
+		padding-inline: 1.25rem;
+		text-align: center;
+	}
+
+	.project-card[data-project-theme="fantasy"]::before {
+		position: absolute;
+		inset: 0.6rem;
+		background:
+			linear-gradient(var(--color-border), var(--color-border)) top left / 1.2rem 1px,
+			linear-gradient(var(--color-border), var(--color-border)) top left / 1px 1.2rem,
+			linear-gradient(var(--color-border), var(--color-border)) top right / 1.2rem 1px,
+			linear-gradient(var(--color-border), var(--color-border)) top right / 1px 1.2rem,
+			linear-gradient(var(--color-border), var(--color-border)) bottom left / 1.2rem 1px,
+			linear-gradient(var(--color-border), var(--color-border)) bottom left / 1px 1.2rem,
+			linear-gradient(var(--color-border), var(--color-border)) bottom right / 1.2rem 1px,
+			linear-gradient(var(--color-border), var(--color-border)) bottom right / 1px 1.2rem;
+		background-repeat: no-repeat;
+		content: "";
+		pointer-events: none;
+	}
+
+	[data-project-theme="fantasy"] .project-card-title {
+		font-size: 1.9rem;
+		text-wrap: balance;
+	}
+
+	[data-project-theme="fantasy"] .project-card-footer {
+		border-top-color: transparent;
+	}
+
+	[data-project-theme="fantasy"] .project-card-title::after {
+		width: 3rem;
+		margin-inline: auto;
+	}
+
+	.project-card-control:hover .project-card,
+	.project-card-control[aria-pressed="true"] .project-card,
+	.template-option:has(:checked) .project-card {
+		border-color: var(--color-accent);
+	}
+
+	.project-card-control[aria-pressed="true"] .project-card,
+	.template-option:has(:checked) .project-card {
+		background-color: var(--color-muted);
+	}
+
+	.project-card-control:focus-visible,
+	.template-option:has(:focus-visible) {
+		outline: 2px solid var(--color-ring);
+		outline-offset: 2px;
+	}
+
+	.template-option .project-card {
+		min-height: 10.5rem;
+		padding: 1.125rem 0.875rem 0.75rem;
+	}
+
+	.template-option:has(:disabled) {
+		cursor: default;
+	}
+
+	.template-option .project-card-title {
+		font-size: 1.35rem;
+	}
+
+	.template-option .project-card-footer {
+		padding-inline-end: 1.25rem;
+	}
+
+	.template-radio {
+		position: absolute;
+		z-index: 1;
+		inset: auto 0.875rem 0.8rem auto;
+		width: 1rem;
+		height: 1rem;
+		accent-color: var(--color-accent);
+		cursor: inherit;
+	}
+}

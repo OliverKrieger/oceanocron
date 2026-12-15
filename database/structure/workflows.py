@@ -19,23 +19,14 @@ async def create_schemas(connection: AsyncConnection) -> None:
 
 async def create_tables(connection: AsyncConnection) -> None:
     await connection.run_sync(Base.metadata.create_all)
-    # create_all does not add columns to existing tables.
-    await connection.execute(
-        text(
-            """
-            ALTER TABLE oceanocron_core.entries
-            ADD COLUMN IF NOT EXISTS project_id UUID
-            CONSTRAINT fk_entries_project_id REFERENCES oceanocron_core.projects (id)
-            """
-        )
-    )
-
+    
 
 async def create_structure(connection: AsyncConnection) -> None:
     await create_extensions(connection)
     await create_functions(connection)
     await create_schemas(connection)
     await create_tables(connection)
+
 
 async def seed_data(connection: AsyncConnection) -> None:
     pass  # Placeholder for future seed data implementation

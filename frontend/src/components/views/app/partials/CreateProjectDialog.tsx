@@ -1,5 +1,13 @@
-import { useState, type RefObject, type SubmitEvent } from 'react'
+import { useId, useState, type RefObject, type SubmitEvent } from 'react'
 import { useCreateProjectMutation } from '../../../../hooks/mutations/useCreateProjectMutation'
+import type { ProjectTheme } from '../../../../hooks/queries/useProjectsQuery'
+import { ProjectCard } from './ProjectCard'
+
+const templates = [
+	{ theme: null, example: 'Untitled World' },
+	{ theme: 'sci-fi', example: 'EFTV' },
+	{ theme: 'fantasy', example: 'Shattered Crown' },
+] as const
 
 type CreateProjectDialogProps = {
 	dialog: RefObject<HTMLDialogElement | null>
@@ -7,10 +15,13 @@ type CreateProjectDialogProps = {
 
 export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 	const [projectName, setProjectName] = useState('')
+	const [theme, setTheme] = useState<ProjectTheme | null>(null)
+	const templateId = useId()
 	const creation = useCreateProjectMutation()
 
 	function resetForm() {
 		setProjectName('')
+		setTheme(null)
 		creation.reset()
 	}
 
@@ -18,7 +29,7 @@ export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 		event.preventDefault()
 		const name = projectName.trim()
 		if (name && !creation.isPending) {
-			creation.mutate(name, { onSuccess: () => dialog.current?.close() })
+			creation.mutate({ name, theme }, { onSuccess: () => dialog.current?.close() })
 		}
 	}
 
@@ -27,7 +38,7 @@ export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 			ref={dialog}
 			onClose={resetForm}
 			aria-labelledby="new-project-title"
-			className="m-auto w-[min(550px,calc(100%-2rem))] border border-border bg-background p-7 text-foreground shadow-xl backdrop:bg-overlay"
+			className="m-auto max-h-[calc(100%-2rem)] w-[min(680px,calc(100%-2rem))] overflow-y-auto border border-border bg-background p-7 text-foreground shadow-xl backdrop:bg-overlay"
 			onCancel={(event) => {
 				if (creation.isPending) event.preventDefault()
 			}}
@@ -46,6 +57,25 @@ export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 					disabled={creation.isPending}
 					className="w-full rounded-sm border border-input bg-background p-2.5 focus-visible:outline-2 focus-visible:outline-ring"
 				/>
+				<fieldset className="mt-5" disabled={creation.isPending}>
+					<legend className="mb-2 text-[13px] text-muted-foreground">Project template</legend>
+					<div className="grid gap-3 sm:grid-cols-3">
+						{templates.map(({ theme: option, example }) => (
+							<label key={example} className="project-card-control template-option">
+								<input
+									type="radio"
+									name="theme"
+									value={option ?? ''}
+									checked={theme === option}
+									onChange={() => setTheme(option)}
+									aria-labelledby={templateId + (option ?? 'none')}
+									className="template-radio"
+								/>
+								<ProjectCard name={example} theme={option} themeLabelId={templateId + (option ?? 'none')} />
+							</label>
+						))}
+					</div>
+				</fieldset>
 				{creation.isError && <p role="alert" className="mt-3 text-error">{creation.error.message}</p>}
 				<div className="mt-6 flex flex-wrap justify-end gap-3">
 					<button type="button" className="outline-button" disabled={creation.isPending} onClick={() => dialog.current?.close()}>

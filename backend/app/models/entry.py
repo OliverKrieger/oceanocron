@@ -40,8 +40,10 @@ class Entry(Base):
     content: Mapped[str | None]
     entry_metadata: Mapped[dict[str, Any]] = mapped_column("metadata", JSON)
     visibility: Mapped[str] = mapped_column(String)
-    status: Mapped[RecordStatus] = mapped_column(
-        default=RecordStatus.ACTIVE, server_default=RecordStatus.ACTIVE.value
+    status: Mapped[str] = mapped_column(
+        String,
+        default=RecordStatus.ACTIVE.value,
+        server_default=RecordStatus.ACTIVE.value,
     )
 
     __table_args__ = (
@@ -52,6 +54,10 @@ class Entry(Base):
         CheckConstraint(
             visibility.in_([value.value for value in EntryVisibility]),
             name="ck_entries_visibility",
+        ),
+        CheckConstraint(
+            status.in_([value.value for value in RecordStatus]),
+            name="ck_entries_status",
         ),
         {"schema": "oceanocron_core"},
     )

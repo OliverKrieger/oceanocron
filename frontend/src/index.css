@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./assets/css/global.css";
+@import "./assets/css/animations.css";
+@import "./assets/css/buttons.css";
 @import "./assets/css/project-themes.css";
 
 @layer base {
@@ -13,20 +15,5 @@
 
   body {
     @apply bg-background font-sans text-ui text-foreground;
-  }
-}
-
-@layer components {
-  .outline-button,
-  .primary-button {
-    @apply cursor-pointer rounded-sm border px-[15px] py-[9px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-60;
-  }
-
-  .outline-button {
-    @apply border-border hover:border-accent hover:bg-muted;
-  }
-
-  .primary-button {
-    @apply border-primary bg-primary font-semibold text-background hover:ring-2 hover:ring-ring hover:ring-offset-2 hover:ring-offset-background;
   }
 }

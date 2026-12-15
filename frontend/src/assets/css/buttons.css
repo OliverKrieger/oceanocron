@@ -1,0 +1,18 @@
+@utility button {
+	@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border border-transparent px-[15px] py-[9px];
+	@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-60;
+	@apply motion-safe:transition-[background-color,border-color,color,box-shadow] motion-safe:duration-150;
+}
+
+@utility button-fill {
+	@apply button border-primary bg-primary font-semibold text-background;
+	@apply enabled:hover:ring-2 enabled:hover:ring-ring enabled:hover:ring-offset-2 enabled:hover:ring-offset-background;
+}
+
+@utility button-outline {
+	@apply button border-border enabled:hover:border-accent enabled:hover:bg-muted;
+}
+
+@utility button-ghost {
+	@apply button enabled:hover:bg-muted enabled:hover:text-foreground;
+}

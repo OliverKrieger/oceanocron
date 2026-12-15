@@ -42,7 +42,7 @@ export function ManageProjectDialog({ dialog, target, onClose }: ManageProjectDi
 			onCancel={(event) => {
 				if (mutation.isPending) event.preventDefault()
 			}}
-			className="m-auto w-[min(460px,calc(100%-2rem))] rounded-panel border border-border bg-background p-6 text-foreground shadow-xl backdrop:bg-overlay"
+			className="m-auto w-[min(460px,calc(100%-2rem))] rounded-panel border border-border bg-background p-6 text-foreground shadow-xl backdrop:bg-overlay motion-safe:open:animate-slide-in-from-bottom motion-safe:open:backdrop:animate-fade-in"
 		>
 			{target && (
 				<form onSubmit={submit}>
@@ -68,10 +68,10 @@ export function ManageProjectDialog({ dialog, target, onClose }: ManageProjectDi
 					)}
 					{mutation.isError && <p role="alert" className="mt-3 text-error">{mutation.error.message}</p>}
 					<div className="mt-6 flex flex-wrap justify-end gap-3">
-						<button type="button" className="outline-button" disabled={mutation.isPending} onClick={() => dialog.current?.close()}>
+						<button type="button" className="button-outline" disabled={mutation.isPending} onClick={() => dialog.current?.close()}>
 							Cancel
 						</button>
-						<button type="submit" className="primary-button" disabled={mutation.isPending}>
+						<button type="submit" className="button-fill" disabled={mutation.isPending}>
 							{renaming ? 'Save name' : 'Archive project'}
 						</button>
 					</div>

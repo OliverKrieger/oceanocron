@@ -18,7 +18,7 @@ export function Projects() {
 				<p className="mb-3 text-[11px] tracking-[2.5px] text-accent uppercase">Your workspace / Project library</p>
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<h1 className="text-[32px] leading-tight tracking-tight sm:text-page-title">Your projects</h1>
-					<button type="button" className="primary-button" onClick={openProjectForm}>
+					<button type="button" className="button-fill" onClick={openProjectForm}>
 						<span aria-hidden="true">＋ </span>New project
 					</button>
 				</div>
@@ -30,7 +30,7 @@ export function Projects() {
 				) : projects.isError ? (
 					<div className="mt-6 flex flex-wrap items-center gap-3">
 						<p role="alert" className="text-error">{projects.error.message}</p>
-						<button type="button" className="outline-button" onClick={() => void projects.refetch()}>
+						<button type="button" className="button-outline" onClick={() => void projects.refetch()}>
 							Retry
 						</button>
 					</div>

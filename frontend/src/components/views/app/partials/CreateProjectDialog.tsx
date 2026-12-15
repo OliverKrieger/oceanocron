@@ -38,7 +38,7 @@ export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 			ref={dialog}
 			onClose={resetForm}
 			aria-labelledby="new-project-title"
-			className="m-auto max-h-[calc(100%-2rem)] w-[min(680px,calc(100%-2rem))] overflow-y-auto border border-border bg-background p-7 text-foreground shadow-xl backdrop:bg-overlay"
+			className="m-auto max-h-[calc(100%-2rem)] w-[min(680px,calc(100%-2rem))] overflow-y-auto border border-border bg-background p-7 text-foreground shadow-xl backdrop:bg-overlay motion-safe:open:animate-slide-in-from-bottom motion-safe:open:backdrop:animate-fade-in"
 			onCancel={(event) => {
 				if (creation.isPending) event.preventDefault()
 			}}
@@ -78,10 +78,10 @@ export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 				</fieldset>
 				{creation.isError && <p role="alert" className="mt-3 text-error">{creation.error.message}</p>}
 				<div className="mt-6 flex flex-wrap justify-end gap-3">
-					<button type="button" className="outline-button" disabled={creation.isPending} onClick={() => dialog.current?.close()}>
+					<button type="button" className="button-outline" disabled={creation.isPending} onClick={() => dialog.current?.close()}>
 						Cancel
 					</button>
-					<button type="submit" className="primary-button" disabled={!projectName.trim() || creation.isPending}>
+					<button type="submit" className="button-fill" disabled={!projectName.trim() || creation.isPending}>
 						{creation.isPending ? 'Creating…' : 'Create project'}
 					</button>
 				</div>

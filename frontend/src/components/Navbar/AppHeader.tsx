@@ -45,7 +45,7 @@ export function AppHeader() {
 			</div>
 			<button
 				type="button"
-				className="outline-button"
+				className="button-outline"
 				aria-label={themeAction}
 				title={themeAction}
 				onClick={toggleTheme}

@@ -43,7 +43,7 @@ export function ProjectLibrary({ projects }: ProjectLibraryProps) {
 
 	return (
 		<>
-			<ul aria-label="Projects" className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-[18px]">
+			<ul aria-label="Projects" className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-[18px] motion-safe:animate-fade-in">
 				{projects.map((project) => {
 					const isOpen = project.id === openProjectId
 					return (
@@ -78,11 +78,19 @@ export function ProjectLibrary({ projects }: ProjectLibraryProps) {
 									<FiMoreHorizontal aria-hidden="true" />
 								</button>
 								{isOpen && (
-									<div className="project-actions-dropdown">
-										<button type="button" onClick={() => manageProject({ action: 'rename', project })}>
+									<div className="project-actions-dropdown divide-y divide-border motion-safe:animate-slide-in-from-top">
+										<button
+											type="button"
+											className="button-ghost min-h-[2.875rem] w-full justify-start gap-3 px-2 py-2 text-start text-sm focus-visible:-outline-offset-2"
+											onClick={() => manageProject({ action: 'rename', project })}
+										>
 											<FiEdit2 aria-hidden="true" /> Edit project
 										</button>
-										<button type="button" onClick={() => manageProject({ action: 'archive', project })}>
+										<button
+											type="button"
+											className="button-ghost min-h-[2.875rem] w-full justify-start gap-3 px-2 py-2 text-start text-sm focus-visible:-outline-offset-2"
+											onClick={() => manageProject({ action: 'archive', project })}
+										>
 											<FiArchive aria-hidden="true" /> Archive project
 										</button>
 									</div>

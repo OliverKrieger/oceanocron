@@ -1,14 +1,15 @@
-from typing import TypedDict
+from typing import Annotated, TypedDict
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, RootModel, with_config
+from pydantic import BaseModel, ConfigDict, RootModel, StringConstraints, with_config
 
-from app.core.types import ProjectTheme
+from app.core.types import ProjectTheme, RecordStatus
 from app.schemas.pagination import PageQuery
 
 
 class ProjectListQuery(PageQuery):
     name: str | None = None
+    status: RecordStatus | None = None
 
 
 class ProjectCreate(BaseModel):
@@ -20,7 +21,7 @@ class ProjectCreate(BaseModel):
 
 @with_config(ConfigDict(extra="forbid"))
 class ProjectChanges(TypedDict, total=False):
-    name: str
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     theme: ProjectTheme | None
 
 

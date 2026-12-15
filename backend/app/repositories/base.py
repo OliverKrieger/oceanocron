@@ -10,7 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import KeyedColumnElement
 
-from app.models.core import Base
+from app.core.types import RecordStatus
+from app.models.core import Base, StatusModel
 
 
 class ForeignKeyConflict(Exception):
@@ -83,6 +84,13 @@ class BaseRepository[Model: Base]:
                 setattr(record, column.key, state.dict[column.key])
         await self.session.flush()
         return record
+
+    async def archive(self, record_id: UUID) -> Model | None:
+        if not issubclass(self.model, StatusModel):
+            raise TypeError(f"{self.model.__name__} does not support archiving")
+
+        changes = self.model(status=RecordStatus.ARCHIVED.value)
+        return await self.update(record_id, changes)
 
     async def delete(self, record_id: UUID) -> bool:
         record = await self.session.get(self.model, record_id, with_for_update=True)

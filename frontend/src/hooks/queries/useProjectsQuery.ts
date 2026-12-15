@@ -24,7 +24,7 @@ export function useProjectsQuery() {
 			let totalPages: number
 
 			do {
-				const response = await fetch(`/api/projects?page=${page}&page_size=200`, { signal })
+				const response = await fetch(`/api/projects?page=${page}&page_size=200&status=active`, { signal })
 				if (!response.ok) {
 					throw new Error('Could not load projects.')
 				}

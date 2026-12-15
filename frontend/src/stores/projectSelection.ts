@@ -2,7 +2,7 @@ import { create } from 'zustand'
 
 type ProjectSelection = {
 	selectedProjectId: string | null
-	selectProject: (projectId: string) => void
+	selectProject: (projectId: string | null) => void
 }
 
 export const useProjectSelection = create<ProjectSelection>((set) => ({

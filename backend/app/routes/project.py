@@ -43,6 +43,11 @@ async def update_project(
     return await ProjectService(session).update(project_id, data)
 
 
+@router.post("/{project_id}/archive", status_code=status.HTTP_204_NO_CONTENT)
+async def archive_project(project_id: UUID, session: RequestSession) -> None:
+    await ProjectService(session).archive(project_id)
+
+
 @router.delete("/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_project(project_id: UUID, session: RequestSession) -> None:
     await ProjectService(session).delete(project_id)

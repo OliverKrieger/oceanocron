@@ -62,6 +62,10 @@ class CrudService[Model: Base, Create: BaseModel, Update: BaseModel, Read: BaseM
         )
         return self._read(await self.repository.update(record_id, changes))
 
+    async def archive(self, record_id: UUID) -> None:
+        if await self.repository.archive(record_id) is None:
+            raise RecordNotFound
+
     async def delete(self, record_id: UUID) -> None:
         if not await self.repository.delete(record_id):
             raise RecordNotFound

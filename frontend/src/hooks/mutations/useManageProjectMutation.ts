@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useProjectSelection } from '../../stores/projectSelection'
+import { apiFetch, type MutationResponse } from '../../api/client'
+import { projectKey } from '../queries/useProjectQuery'
 import { projectsKey, type Project } from '../queries/useProjectsQuery'
 
 type ProjectChange =
@@ -10,33 +11,26 @@ export function useManageProjectMutation() {
 	const queryClient = useQueryClient()
 
 	return useMutation({
+		meta: { successMessage: 'Project updated.' },
 		mutationFn: async (change: ProjectChange): Promise<Project | null> => {
-			const url = `/api/projects/${change.id}`
+			const url = `/projects/${encodeURIComponent(change.id)}`
 			const response = change.action === 'rename'
-				? await fetch(url, {
+				? await apiFetch<MutationResponse<Project>>(url, {
 					method: 'PATCH',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ name: change.name }),
+					body: { name: change.name },
 				})
-				: await fetch(`${url}/archive`, { method: 'POST' })
-
-			if (!response.ok) {
-				throw new Error(`Could not ${change.action} the project.`)
-			}
-
-			return change.action === 'rename' ? response.json() : null
+				: await apiFetch<MutationResponse<null>>(`${url}/archive`, { method: 'POST' })
+			return response.content
 		},
 		onSuccess: async (updated, { id }) => {
-			await queryClient.cancelQueries({ queryKey: projectsKey })
-			if (!updated && useProjectSelection.getState().selectedProjectId === id) {
-				useProjectSelection.getState().selectProject(null)
-			}
+			await queryClient.cancelQueries({ queryKey: projectsKey, exact: true })
 			queryClient.setQueryData<Project[]>(projectsKey, (current) =>
 				updated
 					? current?.map((project) => project.id === id ? updated : project)
 					: current?.filter((project) => project.id !== id),
 			)
-			void queryClient.invalidateQueries({ queryKey: projectsKey })
+			void queryClient.invalidateQueries({ queryKey: projectsKey, exact: true })
+			void queryClient.invalidateQueries({ queryKey: projectKey(id), exact: true })
 		},
 	})
 }

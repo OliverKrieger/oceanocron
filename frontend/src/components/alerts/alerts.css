@@ -1,0 +1,60 @@
+.app-alert-stack {
+    position: fixed;
+    inset: 1rem 1rem auto auto;
+    z-index: 50;
+    display: grid;
+    gap: 0.65rem;
+    width: min(23rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    pointer-events: none;
+}
+
+.app-alert {
+    --alert-accent: #398ac9;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    overflow: hidden;
+    padding: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    pointer-events: auto;
+    animation: app-alert-enter 220ms ease-out both;
+}
+
+.app-alert[data-type="success"] { --alert-accent: #29915f; }
+.app-alert[data-type="warning"] { --alert-accent: #b87916; }
+.app-alert[data-type="error"] { --alert-accent: #d15451; }
+
+.app-alert-icon {
+    color: var(--alert-accent);
+}
+
+.app-alert-progress {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--alert-accent);
+    transform-origin: left;
+    animation: app-alert-progress linear forwards;
+}
+
+@keyframes app-alert-enter {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes app-alert-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-alert {
+        animation: none;
+    }
+}

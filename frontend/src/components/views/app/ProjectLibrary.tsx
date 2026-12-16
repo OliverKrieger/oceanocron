@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { FiArchive, FiEdit2, FiMoreHorizontal } from 'react-icons/fi'
 import type { Project } from '../../../hooks/queries/useProjectsQuery'
-import { useProjectSelection } from '../../../stores/projectSelection'
 import { ManageProjectDialog, type ProjectAction } from './partials/ManageProjectDialog'
 import { ProjectCard } from './partials/ProjectCard'
 
@@ -10,9 +10,6 @@ type ProjectLibraryProps = {
 }
 
 export function ProjectLibrary({ projects }: ProjectLibraryProps) {
-	const selectedProjectId = useProjectSelection((state) => state.selectedProjectId)
-	const selectProject = useProjectSelection((state) => state.selectProject)
-
 	const [target, setTarget] = useState<ProjectAction | null>(null)
 	const dialog = useRef<HTMLDialogElement>(null)
 	const [openProjectId, setOpenProjectId] = useState<Project['id'] | null>(null)
@@ -48,14 +45,13 @@ export function ProjectLibrary({ projects }: ProjectLibraryProps) {
 					const isOpen = project.id === openProjectId
 					return (
 						<li key={project.id} className="project-library-card relative min-w-0" data-project-theme={project.theme ?? undefined}>
-							<button
-								type="button"
-								aria-pressed={project.id === selectedProjectId}
-								onClick={() => selectProject(project.id)}
+							<Link
+								to="/projects/$projectId"
+								params={{ projectId: project.id }}
 								className="project-card-control"
 							>
 								<ProjectCard name={project.name} theme={project.theme} />
-							</button>
+							</Link>
 							<div
 								ref={isOpen ? openActions : undefined}
 								onBlur={(event) => {

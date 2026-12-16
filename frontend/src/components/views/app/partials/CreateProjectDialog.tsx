@@ -76,7 +76,6 @@ export function CreateProjectDialog({ dialog }: CreateProjectDialogProps) {
 						))}
 					</div>
 				</fieldset>
-				{creation.isError && <p role="alert" className="mt-3 text-error">{creation.error.message}</p>}
 				<div className="mt-6 flex flex-wrap justify-end gap-3">
 					<button type="button" className="button-outline" disabled={creation.isPending} onClick={() => dialog.current?.close()}>
 						Cancel

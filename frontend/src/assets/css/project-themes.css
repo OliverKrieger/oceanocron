@@ -236,12 +236,10 @@
 	}
 
 	.project-card-control:hover .project-card,
-	.project-card-control[aria-pressed="true"] .project-card,
 	.template-option:has(:checked) .project-card {
 		border-color: var(--color-accent);
 	}
 
-	.project-card-control[aria-pressed="true"] .project-card,
 	.template-option:has(:checked) .project-card {
 		background-color: var(--color-muted);
 	}

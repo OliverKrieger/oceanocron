@@ -28,11 +28,8 @@ export function Projects() {
 						? <ProjectLibrary projects={projects.data} />
 						: <EmptyProjects onCreate={openProjectForm} />
 				) : projects.isError ? (
-					<div className="mt-6 flex flex-wrap items-center gap-3">
-						<p role="alert" className="text-error">{projects.error.message}</p>
-						<button type="button" className="button-outline" onClick={() => void projects.refetch()}>
-							Retry
-						</button>
+					<div className="mt-6">
+						<button type="button" className="button-outline" onClick={() => void projects.refetch()}>Retry loading projects</button>
 					</div>
 				) : (
 					<p role="status" className="mt-6 text-muted-foreground">Loading projects…</p>

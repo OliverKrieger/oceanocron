@@ -1,7 +1,14 @@
 from typing import Annotated, Any, TypedDict
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel, with_config
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    RootModel,
+    StringConstraints,
+    with_config,
+)
 
 from app.models.entry import EntryType, EntryVisibility
 from app.schemas.pagination import PageQuery
@@ -20,10 +27,10 @@ class EntryCreate(BaseModel):
 
     project_id: UUID | None = None
     type: EntryType = EntryType.NOTE
-    title: str
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     content: str | None = None
     metadata: EntryMetadata = Field(default_factory=dict)
-    visibility: EntryVisibility
+    visibility: EntryVisibility = EntryVisibility.ALL
 
 
 @with_config(ConfigDict(extra="forbid"))

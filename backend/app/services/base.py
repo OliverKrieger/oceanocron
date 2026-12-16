@@ -9,7 +9,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import database_config
 from app.models.core import Base
 from app.repositories.base import BaseRepository, ForeignKeyConflict, transaction
-from app.schemas.pagination import Page, PageQuery
+from app.schemas.pagination import PageQuery
+from app.schemas.responses import PaginatedQueryResponse
 from app.services.pagination import PaginationService
 
 
@@ -53,7 +54,7 @@ class CrudService[Model: Base, Create: BaseModel, Update: BaseModel, Read: BaseM
     async def get(self, record_ids: Sequence[UUID]) -> list[Read]:
         return [self._read(record) for record in await self.repository.get(record_ids)]
 
-    async def list(self, query: PageQuery) -> Page[Read]:
+    async def list(self, query: PageQuery) -> PaginatedQueryResponse[Read]:
         return await self.pagination.list(query)
 
     async def update(self, record_id: UUID, data: Update) -> Read:

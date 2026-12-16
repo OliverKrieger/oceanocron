@@ -66,7 +66,6 @@ export function ManageProjectDialog({ dialog, target, onClose }: ManageProjectDi
 							Archive <strong>{target.project.name}</strong>? It will be hidden from your project library.
 						</p>
 					)}
-					{mutation.isError && <p role="alert" className="mt-3 text-error">{mutation.error.message}</p>}
 					<div className="mt-6 flex flex-wrap justify-end gap-3">
 						<button type="button" className="button-outline" disabled={mutation.isPending} onClick={() => dialog.current?.close()}>
 							Cancel

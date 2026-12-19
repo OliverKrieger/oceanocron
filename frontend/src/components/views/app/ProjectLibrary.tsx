@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { FiArchive, FiEdit2, FiMoreHorizontal } from 'react-icons/fi'
 import type { Project } from '../../../hooks/queries/useProjectsQuery'
 import { ManageProjectDialog, type ProjectAction } from './partials/ManageProjectDialog'
+import { useWorkspaceModeStore } from '../../../stores/workspaceModeStore'
 import { ProjectCard } from './partials/ProjectCard'
 
 type ProjectLibraryProps = {
@@ -10,6 +11,7 @@ type ProjectLibraryProps = {
 }
 
 export function ProjectLibrary({ projects }: ProjectLibraryProps) {
+	const canEdit = useWorkspaceModeStore((state) => state.mode === 'edit')
 	const [target, setTarget] = useState<ProjectAction | null>(null)
 	const dialog = useRef<HTMLDialogElement>(null)
 	const [openProjectId, setOpenProjectId] = useState<Project['id'] | null>(null)
@@ -52,46 +54,48 @@ export function ProjectLibrary({ projects }: ProjectLibraryProps) {
 							>
 								<ProjectCard name={project.name} theme={project.theme} />
 							</Link>
-							<div
-								ref={isOpen ? openActions : undefined}
-								onBlur={(event) => {
-									if (isOpen && !event.currentTarget.contains(event.relatedTarget)) setOpenProjectId(null)
-								}}
-								onKeyDown={(event) => {
-									if (!isOpen || event.key !== 'Escape') return
-									event.stopPropagation()
-									event.currentTarget.querySelector('button')?.focus()
-									setOpenProjectId(null)
-								}}
-							>
-								<button
-									type="button"
-									aria-label={`Actions for ${project.name}`}
-									aria-expanded={isOpen}
-									onClick={() => setOpenProjectId(isOpen ? null : project.id)}
-									className="project-actions-trigger"
+							{canEdit && (
+								<div
+									ref={isOpen ? openActions : undefined}
+									onBlur={(event) => {
+										if (isOpen && !event.currentTarget.contains(event.relatedTarget)) setOpenProjectId(null)
+									}}
+									onKeyDown={(event) => {
+										if (!isOpen || event.key !== 'Escape') return
+										event.stopPropagation()
+										event.currentTarget.querySelector('button')?.focus()
+										setOpenProjectId(null)
+									}}
 								>
-									<FiMoreHorizontal aria-hidden="true" />
-								</button>
-								{isOpen && (
-									<div className="project-actions-dropdown divide-y divide-border motion-safe:animate-slide-in-from-top">
-										<button
-											type="button"
-											className="button-ghost min-h-[2.875rem] w-full justify-start gap-3 px-2 py-2 text-start text-sm focus-visible:-outline-offset-2"
-											onClick={() => manageProject({ action: 'rename', project })}
-										>
-											<FiEdit2 aria-hidden="true" /> Edit project
-										</button>
-										<button
-											type="button"
-											className="button-ghost min-h-[2.875rem] w-full justify-start gap-3 px-2 py-2 text-start text-sm focus-visible:-outline-offset-2"
-											onClick={() => manageProject({ action: 'archive', project })}
-										>
-											<FiArchive aria-hidden="true" /> Archive project
-										</button>
-									</div>
-								)}
-							</div>
+									<button
+										type="button"
+										aria-label={`Actions for ${project.name}`}
+										aria-expanded={isOpen}
+										onClick={() => setOpenProjectId(isOpen ? null : project.id)}
+										className="project-actions-trigger"
+									>
+										<FiMoreHorizontal aria-hidden="true" />
+									</button>
+									{isOpen && (
+										<div className="project-actions-dropdown divide-y divide-border motion-safe:animate-slide-in-from-top">
+											<button
+												type="button"
+												className="button-ghost min-h-[2.875rem] w-full justify-start gap-3 px-2 py-2 text-start text-sm focus-visible:-outline-offset-2"
+												onClick={() => manageProject({ action: 'rename', project })}
+											>
+												<FiEdit2 aria-hidden="true" /> Edit project
+											</button>
+											<button
+												type="button"
+												className="button-ghost min-h-[2.875rem] w-full justify-start gap-3 px-2 py-2 text-start text-sm focus-visible:-outline-offset-2"
+												onClick={() => manageProject({ action: 'archive', project })}
+											>
+												<FiArchive aria-hidden="true" /> Archive project
+											</button>
+										</div>
+									)}
+								</div>
+							)}
 						</li>
 					)
 				})}

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type SubmitEvent } from 'react'
 import { useSaveCharacterMutation } from './useSaveCharacterMutation'
 import { useCharacterQuery } from '../../../../hooks/queries/useCharacterQuery'
 import { characterTextFields, characterTextKeys, type CharacterDetails, type CharacterTextField } from '../../../../types/character'
+import { useWorkspaceModeStore } from '../../../../stores/workspaceModeStore'
 import { KeyInformation } from '../../../../components/views/project/KeyInformation'
 
 const inputClass = 'mt-1 block w-full rounded-sm border border-input bg-background px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-ring'
@@ -65,6 +66,7 @@ function EditCharacterDialog({ entryId, character, onClose }: {
 }
 
 export function CharacterInformation({ entryId }: { entryId: string }) {
+    const canEdit = useWorkspaceModeStore((state) => state.mode === 'edit')
     const character = useCharacterQuery(entryId)
     const [editing, setEditing] = useState(false)
     const rows = [{ label: 'Type', value: 'Character' }]
@@ -83,10 +85,10 @@ export function CharacterInformation({ entryId }: { entryId: string }) {
         <KeyInformation rows={rows}>
             {character.isError && <button type="button" className="button-outline" onClick={() => void character.refetch()}>Retry loading character details</button>}
             {character.isPending && <p role="status" className="text-sm text-muted-foreground">Loading character details…</p>}
-            {character.isSuccess && (
+            {canEdit && character.isSuccess && (
                 <button type="button" className="button-outline mt-3 text-sm" onClick={() => setEditing(true)}>Edit character details</button>
             )}
-            {editing && (
+            {canEdit && editing && (
                 <EditCharacterDialog
                     entryId={entryId}
                     character={character.data ?? null}

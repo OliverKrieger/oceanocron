@@ -29,7 +29,7 @@ export function CreateEntryMenu({ onCreate }: { onCreate: (type: CreatableEntryT
             <button
                 ref={trigger}
                 type="button"
-                className="button-fill gap-1 px-2.5 sm:gap-2 sm:px-[15px]"
+                className="button-fill h-10 gap-1 px-2.5 sm:gap-2 sm:px-[15px]"
                 aria-expanded={open}
                 aria-controls={open ? 'create-entry-options' : undefined}
                 onClick={() => setOpen(!open)}
@@ -37,7 +37,7 @@ export function CreateEntryMenu({ onCreate }: { onCreate: (type: CreatableEntryT
                 <FiPlus aria-hidden="true" /> Create <FiChevronDown aria-hidden="true" className="hidden sm:block" />
             </button>
             {open && (
-                <ul id="create-entry-options" aria-label="Entry types" className="absolute top-full right-0 z-20 mt-2 w-44 rounded-panel border border-border bg-background p-1 shadow-lg sm:right-auto sm:left-0">
+                <ul id="create-entry-options" aria-label="Entry types" className="absolute top-full left-0 sm:right-0 sm:left-auto z-20 mt-2 w-44 rounded-panel border border-border bg-background p-1 shadow-lg">
                     {entryTypes.map((type) => {
                         const { label, icon: Icon } = entryPresentation[type]
                         return (

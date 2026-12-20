@@ -1,5 +1,4 @@
 from app.models.core import Base
-from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 from sqlalchemy.schema import CreateSchema
 

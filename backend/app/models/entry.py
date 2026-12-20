@@ -37,7 +37,7 @@ class Entry(StatusModel):
         String, default=EntryType.NOTE.value, server_default=EntryType.NOTE.value
     )
     title: Mapped[str]
-    content: Mapped[str | None]
+
     entry_metadata: Mapped[dict[str, Any]] = mapped_column("metadata", JSON)
     visibility: Mapped[str] = mapped_column(String)
 
